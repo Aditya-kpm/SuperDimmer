@@ -3,4 +3,7 @@ __pycache__/
 *.exe
 *.sys
 *.log
+*.spec
+build/
+dist/
 .DS_Store

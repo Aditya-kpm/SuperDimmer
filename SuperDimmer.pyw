@@ -13,8 +13,12 @@ def is_admin():
 
 # Relaunch as admin if needed
 if not is_admin():
-    script = os.path.abspath(sys.argv[0])
-    ctypes.windll.shell32.ShellExecuteW(None, "runas", sys.executable, f'"{script}"', None, 0)
+    if getattr(sys, "frozen", False):
+        params = " ".join(f'"{a}"' for a in sys.argv[1:])
+    else:
+        script = os.path.abspath(sys.argv[0])
+        params = f'"{script}"'
+    ctypes.windll.shell32.ShellExecuteW(None, "runas", sys.executable, params, None, 0)
     sys.exit(0)
 
 try:
@@ -115,35 +119,35 @@ except Exception as e:
     sys.exit(1)
 
 root = tk.Tk()
-root.title("SuperDimmer - Native Performance")
-root.geometry("400x180")
-root.configure(padx=20, pady=20)
+root.title("SuperDimmer - Hardware PWM")
+root.configure(padx=20, pady=16)
+root.minsize(480, 190)
 root.resizable(False, False)
 
 title_label = tk.Label(root, text="Hardware Brightness Controller", font=("Helvetica", 12, "bold"))
-title_label.pack(pady=(0, 10))
+title_label.pack(pady=(0, 6))
 
-warn_label = tk.Label(root, text=f"Warning: Minimum limit set to {MIN_BRIGHTNESS}", fg="red", font=("Helvetica", 8))
-warn_label.pack(pady=(0, 5))
+warn_label = tk.Label(root, text=f"Warning: Minimum limit set to {MIN_BRIGHTNESS}", fg="red", font=("Helvetica", 9))
+warn_label.pack(pady=(0, 8))
 
 # Slider
-slider = tk.Scale(root, from_=MIN_BRIGHTNESS, to=PWM_PERIOD, orient=tk.HORIZONTAL, length=300, 
+slider = tk.Scale(root, from_=MIN_BRIGHTNESS, to=PWM_PERIOD, orient=tk.HORIZONTAL, length=380,
                   showvalue=0, command=on_slider_change)
 slider.set(CURRENT_DUTY)
 slider.pack()
 
 # Buttons Frame
 btn_frame = tk.Frame(root)
-btn_frame.pack(pady=10)
+btn_frame.pack(pady=(12, 0))
 
 btn_down = tk.Button(btn_frame, text="  < Dimmer  ", command=btn_decrease)
-btn_down.pack(side=tk.LEFT, padx=10)
+btn_down.pack(side=tk.LEFT, padx=8)
 
 val_label = tk.Label(btn_frame, text=f"Current Brightness: {CURRENT_DUTY} / {PWM_PERIOD}", font=("Helvetica", 10))
 val_label.pack(side=tk.LEFT, padx=10)
 
 btn_up = tk.Button(btn_frame, text="  Brighter >  ", command=btn_increase)
-btn_up.pack(side=tk.LEFT, padx=10)
+btn_up.pack(side=tk.LEFT, padx=8)
 
 # Run
 root.mainloop()

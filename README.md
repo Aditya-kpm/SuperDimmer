@@ -6,6 +6,14 @@
 
 Control your laptop's screen brightness **below the OS minimum** by writing directly to the Intel iGPU's backlight PWM register via physical memory access.
 
+![SuperDimmer UI](assets/screenshot.png)
+
+## Download
+
+Download the standalone **`SuperDimmer.exe`** from [**GitHub Releases**](https://github.com/Aditya-kpm/SuperDimmer/releases) (prompts for Administrator privileges via UAC automatically; no separate Python install required when using the `.exe`).
+
+> Note: Running on real hardware requires an Intel Skylake or compatible iGPU and Administrator privileges for physical memory access via CHIPSEC.
+
 ## Problem
 
 Windows enforces a brightness floor that is still too bright in dark environments (night use, presentations in dark rooms, eye strain). There is no OS-level setting to go lower.
